@@ -2,7 +2,7 @@
 nombre: Nexo TV
 tipo: app
 estado: pronto
-orden: 4
+orden: 7
 color: "#0c3d37"
 tinta: "#d9fff6"
 icono: /assets/img/nexo-tv/icono.webp

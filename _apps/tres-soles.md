@@ -8,6 +8,7 @@ color: "#8f0f20"
 tinta: "#ffffff"
 icono: /assets/img/tres-soles/icono.webp
 franja: /assets/img/tres-soles/franja.webp
+foco: 38%
 plataformas: { es: Para iPhone, en: For iPhone }
 frase:
   es: Cambia la hora, crea la foto

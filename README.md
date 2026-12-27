@@ -19,7 +19,8 @@ La portada, las tarjetas, los filtros y la página de la app salen de ese archiv
 | `estado` | `disponible`, `beta` o `pronto`. Si falta, no se muestra |
 | `orden` | Posición en el catálogo |
 | `color`, `tinta` | Fondo y texto de la app |
-| `icono`, `franja` | Ícono cuadrado e imagen de la portada. Si faltan, se dibuja una onda con el color |
+| `icono`, `franja` | Ícono cuadrado e imagen de la portada. Sin capturas, la franja va también en la tarjeta. Si faltan, se dibuja una onda con el color |
+| `foco` | Opcional. Parte de la franja que se ve al recortarla: `0%` izquierda, `100%` derecha |
 | `tienda` | Enlace de la App Store. Sin él no aparece el botón |
 | `frase`, `texto`, `puntos` | Textos en `es` y `en` |
 | `capturas` | Lista de imágenes en `es` y `en` |

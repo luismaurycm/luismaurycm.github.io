@@ -22,15 +22,16 @@ layout: base
   </div>
   <div class="tarjetas">
   {%- for a in lista %}
-    <a class="tarjeta" href="{{ a.url }}" data-tipo="{{ a.tipo }}" style="--c:{{ a.color }};--t:{{ a.tinta }}">
+    <a class="tarjeta" href="{{ a.url }}" data-tipo="{{ a.tipo }}" style="--c:{{ a.color }};--t:{{ a.tinta }}{% if a.foco %};--foco:{{ a.foco }}{% endif %}">
       <div>
-        {%- if a.icono %}<img class="icono" src="{{ a.icono }}" alt="" width="256" height="256" loading="lazy">{% endif %}
+        {%- if a.icono and a.capturas %}<img class="icono" src="{{ a.icono }}" alt="" width="256" height="256" loading="lazy">{% endif %}
         <h3>{% include t.html es=a.nombre en=a.nombre_en %}</h3>
         <p>{% include t.html es=a.frase.es en=a.frase.en %}</p>
         {% include estado.html e=a.estado %}
       </div>
       {%- if a.capturas %}
       {%- for l in a.capturas %}<img class="telefono" lang="{{ l[0] }}" src="{{ l[1][a.captura_tarjeta] }}" alt="" loading="lazy">{% endfor %}
+      {%- elsif a.franja %}<img class="lado" src="{{ a.franja }}" alt="" width="1024" height="1024" loading="lazy">
       {%- else %}{% include onda.html %}{% endif %}
     </a>
   {%- endfor %}
