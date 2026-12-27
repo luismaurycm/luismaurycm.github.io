@@ -38,13 +38,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}
 .filtros{display:flex;gap:4px;margin-left:-4px}
 .tarjetas{display:flex;flex-wrap:wrap;gap:18px}
-.tarjeta{flex:1 1 max(340px,30%);height:340px;display:grid;grid-template-columns:1.35fr 1fr;gap:12px;padding:26px 24px 0 26px;border-radius:26px;overflow:hidden;background:var(--c);color:var(--t);text-decoration:none}
+.tarjeta{flex:1 1 max(340px,30%);height:340px;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:1.35fr 1fr;gap:12px;padding:26px 24px 0 26px;border-radius:26px;overflow:hidden;background:var(--c);color:var(--t);text-decoration:none}
 .tarjeta>div{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-bottom:24px}
 .tarjeta h3{font-size:27px}
 .tarjeta p{font-size:17px;line-height:1.35}
 .tarjeta .icono{width:60px;border-radius:14px}
 .tarjeta .estado{margin-top:auto}
-.telefono{width:100%;max-width:210px;height:322px;object-fit:cover;object-position:top;justify-self:end;border-radius:20px 20px 0 0;transition:transform .3s ease}
+.telefono{width:100%;max-width:210px;height:100%;object-fit:cover;object-position:top;justify-self:end;border-radius:20px 20px 0 0;transition:transform .3s ease}
 .lado{align-self:stretch;width:calc(100% + 24px);max-width:none;height:340px;margin-top:-26px;object-fit:cover}
 .tarjeta .onda{align-self:center;width:100%;max-width:180px;justify-self:end}
 @media(hover:hover){.tarjeta:hover .telefono{transform:translateY(-8px)}}
