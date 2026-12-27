@@ -1,0 +1,45 @@
+---
+layout: base
+---
+<section class="ficha" style="--c:{{ page.color }};--t:{{ page.tinta }}">
+  <div class="datos">
+    {%- if page.icono %}<img class="icono" src="{{ page.icono }}" alt="" width="256" height="256">{% endif %}
+    <h1>{% include t.html es=page.nombre en=page.nombre_en %}</h1>
+    <p class="frase">{% include t.html es=page.frase.es en=page.frase.en %}</p>
+    <p class="accion">
+      {%- if page.tienda -%}<a class="boton" href="{{ page.tienda }}">{% include t.html es="Descargar en la App Store" en="Get it on the App Store" %}</a>
+      {%- else -%}{% include estado.html e=page.estado %}{%- endif -%}
+      {%- if page.plataformas %}<span>{% include t.html es=page.plataformas.es en=page.plataformas.en %}</span>{% endif -%}
+    </p>
+  </div>
+  <div class="arte">{% if page.franja %}<img src="{{ page.franja }}" alt="" width="1024" height="1024">{% else %}{% include onda.html %}{% endif %}</div>
+</section>
+{%- if page.capturas %}
+<section class="capturas">
+  <h2>{% include t.html es="Capturas" en="Screenshots" %}</h2>
+  {%- for l in page.capturas %}
+  <div class="tira" lang="{{ l[0] }}" tabindex="0" role="region" aria-label="{% if l[0] == 'es' %}Capturas de {{ page.nombre }}{% else %}{{ page.nombre_en | default: page.nombre }} screenshots{% endif %}">
+    {%- for f in l[1] %}<img src="{{ f }}" alt="{% if l[0] == 'es' %}Captura {{ forloop.index }} de {{ page.nombre }}{% else %}{{ page.nombre_en | default: page.nombre }}, screenshot {{ forloop.index }}{% endif %}" loading="lazy" height="520">{% endfor %}
+  </div>
+  {%- endfor %}
+</section>
+{%- endif %}
+{%- if page.texto or page.puntos %}
+<section class="detalle">
+  <p class="texto">{% include t.html es=page.texto.es en=page.texto.en %}</p>
+  {%- for l in page.puntos %}
+  <ul lang="{{ l[0] }}">{% for p in l[1] %}<li>{{ p }}</li>{% endfor %}</ul>
+  {%- endfor %}
+</section>
+{%- endif %}
+{%- if page.sitio or page.soporte or page.privacidad %}
+<p class="enlaces">
+  {%- if page.sitio %}<a href="{{ page.sitio }}">{% include t.html es="Sitio de la app" en="App website" %}</a>{% endif %}
+  {%- if page.soporte %}<a href="{{ page.soporte }}">{% include t.html es="Soporte" en="Support" %}</a>{% endif %}
+  {%- if page.privacidad %}<a href="{{ page.privacidad }}">{% include t.html es="Política de privacidad" en="Privacy policy" %}</a>{% endif %}
+</p>
+{%- endif %}
+<section class="otras">
+  <h2>{% include t.html es="Más apps" en="More apps" %}</h2>
+  {% include franjas.html menos=page.url %}
+</section>

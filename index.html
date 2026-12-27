@@ -1,0 +1,39 @@
+---
+layout: base
+---
+{%- assign lista = site.apps | sort: 'orden' -%}
+{%- assign juegos = lista | where: 'tipo', 'juego' -%}
+{%- assign apps = lista | where: 'tipo', 'app' -%}
+<section class="portada">
+  <div class="saludo">
+    <h1>{{ site.title }}</h1>
+    <p>{% include t.html es=site.descripcion.es en=site.descripcion.en %}</p>
+  </div>
+  {% include franjas.html %}
+</section>
+<section class="catalogo">
+  <div class="cabeza">
+    <h2>{% include t.html es="Catálogo" en="Catalog" %}</h2>
+    <div class="filtros" role="group" aria-label="Filtro / Filter">
+      <button type="button" data-filtro="todo" aria-pressed="true">{% include t.html es="Todo" en="All" %} {{ lista.size }}</button>
+      <button type="button" data-filtro="juego" aria-pressed="false">{% include t.html es="Juegos" en="Games" %} {{ juegos.size }}</button>
+      <button type="button" data-filtro="app" aria-pressed="false">Apps {{ apps.size }}</button>
+    </div>
+  </div>
+  <div class="tarjetas">
+  {%- for a in lista %}
+    <a class="tarjeta" href="{{ a.url }}" data-tipo="{{ a.tipo }}" style="--c:{{ a.color }};--t:{{ a.tinta }}{% if a.foco %};--foco:{{ a.foco }}{% endif %}">
+      <div>
+        {%- if a.icono and a.capturas %}<img class="icono" src="{{ a.icono }}" alt="" width="256" height="256" loading="lazy">{% endif %}
+        <h3>{% include t.html es=a.nombre en=a.nombre_en %}</h3>
+        <p>{% include t.html es=a.frase.es en=a.frase.en %}</p>
+        {% include estado.html e=a.estado %}
+      </div>
+      {%- if a.capturas %}
+      {%- for l in a.capturas %}<img class="telefono" lang="{{ l[0] }}" src="{{ l[1][a.captura_tarjeta] }}" alt="" loading="lazy">{% endfor %}
+      {%- elsif a.franja %}<img class="lado" src="{{ a.franja }}" alt="" width="1024" height="1024" loading="lazy">
+      {%- else %}{% include onda.html %}{% endif %}
+    </a>
+  {%- endfor %}
+  </div>
+</section>

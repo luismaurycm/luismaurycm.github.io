@@ -1,0 +1,9 @@
+{%- assign lista = site.apps | sort: 'orden' -%}
+<nav class="franjas" aria-label="Apps">
+{%- for a in lista -%}{%- unless a.url == include.menos %}
+  <a href="{{ a.url }}" style="--c:{{ a.color }};--t:{{ a.tinta }}{% if a.foco %};--foco:{{ a.foco }}{% endif %}">
+    {%- if a.franja -%}<img src="{{ a.franja }}" alt="" width="1024" height="1024">{%- else -%}{% include onda.html %}{%- endif -%}
+    <b>{% include t.html es=a.nombre en=a.nombre_en %}</b>
+  </a>
+{%- endunless -%}{%- endfor %}
+</nav>

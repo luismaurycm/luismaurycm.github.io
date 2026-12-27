@@ -1,0 +1,5 @@
+{%- case include.e -%}
+{%- when 'disponible' -%}<span class="estado listo">{% include t.html es="Disponible" en="Available" %}</span>
+{%- when 'beta' -%}<span class="estado">Beta</span>
+{%- when 'pronto' -%}<span class="estado">{% include t.html es="Muy pronto" en="Coming soon" %}</span>
+{%- endcase -%}
