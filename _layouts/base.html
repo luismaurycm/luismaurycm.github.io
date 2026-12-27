@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es"{% if page.nombre_en %} data-titulo-en="{{ page.nombre_en | append: ' · ' | append: site.title | escape }}"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{%- if page.nombre %}{% assign titulo = page.nombre | append: ' · ' | append: site.title %}{% else %}{% assign titulo = page.title | default: site.title %}{% endif %}
+{%- assign desc = page.frase.es | default: site.descripcion.es %}
+{%- assign foto = page.franja | default: '/assets/img/portada.jpg' %}
+<title>{{ titulo }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url | remove: 'index.html' }}">
+<meta property="og:title" content="{{ titulo | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:image" content="{{ site.url }}{{ foto }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url | remove: 'index.html' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fuentes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css">
+<script>
+(function(){var l=new URLSearchParams(location.search).get('lang');
+try{l=l||localStorage.getItem('idioma')}catch(e){}
+l=l||(navigator.language||'es').slice(0,2);
+document.documentElement.lang=l==='es'?'es':'en'})()
+</script>
+</head>
+<body{% if page.url == "/" or page.url == "/index.html" %} class="inicio"{% endif %}>
+<header class="barra">
+  <a class="marca" href="/">{{ site.title }}</a>
+  <div class="idiomas" role="group" aria-label="Idioma / Language">
+    <button type="button" data-idioma="es" aria-label="Español">ES</button>
+    <button type="button" data-idioma="en" aria-label="English">EN</button>
+  </div>
+</header>
+<main>
+{{ content }}
+</main>
+<footer class="pie">
+  <span>© 2026 {{ site.title }}</span>
+  <a href="{{ site.tienda }}">{% include t.html es="Mis apps en la App Store" en="My apps on the App Store" %}</a>
+</footer>
+<script src="/assets/sitio.js"></script>
+</body>
+</html>

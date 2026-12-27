@@ -1,0 +1,19 @@
+title: Luis Maury
+url: https://luismaurycm.github.io
+lang: es
+descripcion:
+  es: Hago juegos y apps para iPhone.
+  en: I make games and apps for iPhone.
+tienda: https://apps.apple.com/developer/luis-maury/id6845320455
+
+# Cada archivo de _apps/ es una app y crea su página en /apps/<nombre>/
+collections:
+  apps:
+    output: true
+    permalink: /apps/:name/
+
+defaults:
+  - scope: { path: "", type: apps }
+    values: { layout: app }
+
+exclude: [README.md]
