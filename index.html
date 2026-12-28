@@ -5,9 +5,12 @@ layout: base
 {%- assign juegos = lista | where: 'tipo', 'juego' -%}
 {%- assign apps = lista | where: 'tipo', 'app' -%}
 <section class="portada">
-  <div class="saludo">
-    <h1>{{ site.title }}</h1>
-    <p>{% include t.html es=site.descripcion.es en=site.descripcion.en %}</p>
+  <div class="saludo con-retrato">
+    <div>
+      <h1>{{ site.title }}</h1>
+      <p>{% include t.html es=site.descripcion.es en=site.descripcion.en %}</p>
+    </div>
+    <img class="retrato" src="/assets/img/luis.webp" alt="" width="575" height="778">
   </div>
   {% include franjas.html %}
 </section>
