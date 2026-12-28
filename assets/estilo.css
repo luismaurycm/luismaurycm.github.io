@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .con-retrato{flex-wrap:nowrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-block:0}
 .con-retrato>div{padding-block:clamp(16px,3vw,40px)}
 .con-retrato p{margin-top:.6em}
-.retrato{flex:none;width:clamp(124px,22vw,290px);margin-right:clamp(0px,5vw,90px)}
+.retrato{flex:none;width:clamp(96px,13vw,168px);margin-right:clamp(0px,5vw,90px)}
 
 .franjas{display:flex;height:clamp(360px,56vh,620px)}
 .franjas a{flex:1 1 0;position:relative;overflow:hidden;background:var(--c);color:#fff;transition:flex-grow .35s ease}
