@@ -20,12 +20,12 @@ puntos:
     - Prueba todos los juegos gratis y quédate con tus favoritos.
     - Reta a tus amigos y compite en las tablas de Game Center.
     - En español, inglés y portugués.
-    - Sin cuentas. Las fichas de cartas y ruleta son de mentira.
+    - Sin cuentas ni registros.
   en:
     - Try every game for free and keep your favorites.
     - Challenge your friends and climb the Game Center leaderboards.
     - In Spanish, English and Portuguese.
-    - No accounts. Card and roulette chips are pretend.
+    - No accounts or sign-ups.
 captura_tarjeta: 0
 capturas:
   es:
